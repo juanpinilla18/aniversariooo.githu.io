@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Natalia ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#fff0f5;
+overflow:hidden;
+}
+
+#loader{
+position:fixed;
+inset:0;
+background:#fff0f5;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+color:#ff4d88;
+z-index:10;
+}
+
+.container{
+display:none;
+align-items:center;
+justify-content:space-between;
+height:100vh;
+padding:20px;
+}
+
+.snoopy{
+width:25%;
+display:flex;
+justify-content:center;
+}
+
+.snoopy img{
+height:80vh;   /* 👈 un poco más pequeño */
+}
+
+.center{
+width:50%;
+display:flex;
+justify-content:center;
+}
+
+.card{
+background:#5d4b8c;
+color:white;
+padding:40px;
+border-radius:30px;
+width:480px;
+text-align:center;
+box-shadow:0 0 40px pink;
+}
+
+.photos img{
+width:90px;
+height:90px;
+border-radius:50%;
+border:3px solid pink;
+margin:10px;
+object-fit:cover;
+}
+
+.heart{
+position:fixed;
+color:pink;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{top:-10%;}
+100%{top:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">❤️ 10</div>
+
+<div class="container" id="main">
+
+<div class="snoopy">
+<img src="snoopy1.gif">
+</div>
+
+<div class="center">
+<div class="card">
+
+<div class="photos">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+</div>
+
+<h2>💖 Natalia 💖</h2>
+
+<p>
+Amor de mi vida, celebramos el primer año de nuestra relación y aunque no estemos juntos como tal no puedo dejar pasar esta fecha tan importante para la relación, usted sabe que la amo con mi alma y que todo en la relación va a mejorar, espero que este sea el primer año de mucho y que la relación mejore y no nos dejemos, recuerde que fue lo mejor que me pasó y que no la cambiaría por nada ni nadie, la amo mucho ojitos, feliz año.💓
+</p>
+
+<br>— Camilo
+
+</div>
+</div>
+
+<div class="snoopy">
+<img src="snoopy2.gif">
+</div>
+
+</div>
+
+<script>
+let t=10;
+let loader=document.getElementById("loader");
+let main=document.getElementById("main");
+
+let timer=setInterval(()=>{
+t--;
+loader.innerHTML="❤️ "+t;
+
+if(t<=0){
+clearInterval(timer);
+loader.style.display="none";
+main.style.display="flex";
+}
+},1000);
+
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=4+Math.random()*6+"s";
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
